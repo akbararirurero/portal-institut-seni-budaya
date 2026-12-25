@@ -16,6 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => EnsureUserHasRole::class,
         ]);
 
+        // Vercel meneruskan request HTTPS melalui proxy internal.
+        $middleware->trustProxies(at: '*');
+
         $middleware->redirectUsersTo('/admin');
     })
     ->withExceptions(function (Exceptions $exceptions): void {

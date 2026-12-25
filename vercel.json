@@ -1,5 +1,8 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
+    "framework": null,
+    "buildCommand": "npm run build",
+    "outputDirectory": "public",
     "functions": {
         "api/index.php": {
             "runtime": "vercel-php@0.9.0",
@@ -7,10 +10,11 @@
             "maxDuration": 30
         }
     },
-    "rewrites": [
-        {
-            "source": "/(.*)",
-            "destination": "/api/index.php"
-        }
+    "routes": [
+        { "src": "/", "dest": "/api/index.php" },
+        { "src": "/index\\.php", "dest": "/api/index.php" },
+        { "src": "/\\.htaccess", "dest": "/api/index.php" },
+        { "handle": "filesystem" },
+        { "src": "/(.*)", "dest": "/api/index.php" }
     ]
 }

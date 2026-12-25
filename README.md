@@ -284,11 +284,16 @@ Penjelasan singkat:
 
 Konfigurasi Vercel sudah disiapkan di repository:
 
-- **`vercel.json`** — mendaftarkan fungsi `api/index.php` dengan runtime `vercel-php@0.9.0` (PHP 8.5) serta rewrite semua request ke fungsi tersebut. Aset statis di `public/` tetap dilayani lebih dulu.
+- **`vercel.json`** — konfigurasi deployment:
+  - `framework: null` agar Vercel tidak memakai preset Vite yang mencari folder `dist/` (penyebab error `STATIC_BUILD_NO_OUT_DIR`).
+  - `buildCommand: "npm run build"` + `outputDirectory: "public"` sehingga aset Vite (`public/build`) dan gambar seed (`public/images`) disajikan sebagai output statis.
+  - `functions.api/index.php` memakai runtime `vercel-php@0.9.0` (PHP 8.5), memori 1024 MB, durasi maksimal 30 detik.
+  - `routes` mengarahkan `/`, `/index.php`, dan `/.htaccess` ke fungsi **sebelum** handler `filesystem` (mencegah source `public/index.php` tersaji mentah), lalu melayani aset statis lewat `filesystem`, dan fallback semua request lain ke `/api/index.php`.
 - **`api/index.php`** — entry point serverless:
   - Menyajikan file statis dari `public/` (`/build/...`, `/images/...`, favicon, dll.) bila diperlukan.
   - Mengarahkan `LARAVEL_STORAGE_PATH`, view terkompilasi, cache config/route/event/service/package ke `/tmp/storage` karena filesystem Vercel read-only (hanya `/tmp` yang writable).
   - Menjalankan Laravel melalui `bootstrap/app.php` dan `Request::capture()`.
+- **`bootstrap/app.php`** — `trustProxies(at: '*')` agar URL aset/session mengikuti skema HTTPS di balik proxy Vercel (menghindari mixed content).
 - **`composer.json`** — script `vercel` (`npm ci --no-audit --no-fund` lalu `npm run build`) dipanggil otomatis oleh runtime `vercel-php` saat build untuk menghasilkan aset Vite di `public/build`.
 - **`.vercelignore`** — mencegah `.env`, `vendor`, `node_modules`, log/cache lokal, dan symlink storage ikut terunggah.
 - **`storage:link` tidak dibutuhkan di produksi** karena unggahan disimpan di Supabase Storage dan gambar seed berada di `public/images/seed/`.
