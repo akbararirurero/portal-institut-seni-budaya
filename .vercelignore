@@ -1,0 +1,22 @@
+# Jangan unggah kredensial lokal ke Vercel (atur lewat Project Settings > Environment Variables).
+.env
+.env.*
+!.env.example
+
+# Dependensi dipasang ulang oleh build container (Composer & npm).
+node_modules
+vendor
+
+# Cache, log, dan file sementara lokal.
+.git
+.vercel
+.phpunit.result.cache
+.phpunit.cache
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/testing/*
+storage/framework/views/*
+public/hot
+public/storage
+database/database.sqlite
