@@ -81,19 +81,21 @@
                 <button type="submit" class="btn-primary w-full py-3.5">Masuk Dashboard</button>
             </form>
 
-            <div class="mt-8 rounded-2xl border border-cream-200 bg-white p-5">
-                <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-burgundy-600">Akun Demo Seeder</p>
-                <div class="mt-3 space-y-2 text-sm">
-                    <div class="flex items-center justify-between gap-3 rounded-xl bg-cream-50 px-3.5 py-2.5">
-                        <span class="font-semibold text-ink">Admin</span>
-                        <code class="text-xs text-muted">admin@institutsenibudaya.test / password</code>
-                    </div>
-                    <div class="flex items-center justify-between gap-3 rounded-xl bg-cream-50 px-3.5 py-2.5">
-                        <span class="font-semibold text-ink">Editor</span>
-                        <code class="text-xs text-muted">editor@institutsenibudaya.test / password</code>
+            @unless (app()->isProduction())
+                <div class="mt-8 rounded-2xl border border-cream-200 bg-white p-5">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-burgundy-600">Akun Demo Seeder</p>
+                    <div class="mt-3 space-y-2 text-sm">
+                        <div class="flex items-center justify-between gap-3 rounded-xl bg-cream-50 px-3.5 py-2.5">
+                            <span class="font-semibold text-ink">Admin</span>
+                            <code class="text-xs text-muted">admin@institutsenibudaya.test / password</code>
+                        </div>
+                        <div class="flex items-center justify-between gap-3 rounded-xl bg-cream-50 px-3.5 py-2.5">
+                            <span class="font-semibold text-ink">Editor</span>
+                            <code class="text-xs text-muted">editor@institutsenibudaya.test / password</code>
+                        </div>
                     </div>
                 </div>
-            </div>
+            @endunless
         </div>
     </div>
 </div>

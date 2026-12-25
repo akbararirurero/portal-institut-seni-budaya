@@ -182,6 +182,8 @@ Buka **http://localhost:8000** (sesuai `APP_URL=http://localhost:8000` di `.env`
 
 Login melalui **http://localhost:8000/login**.
 
+> Kotak informasi akun demo hanya ditampilkan saat `APP_ENV=local` (pengembangan). Di lingkungan produksi (Vercel, `APP_ENV=production`) kotak tersebut otomatis disembunyikan dari halaman login.
+
 ---
 
 ## 6. Pengujian
